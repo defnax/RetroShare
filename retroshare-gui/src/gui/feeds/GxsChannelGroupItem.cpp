@@ -211,8 +211,9 @@ void GxsChannelGroupItem::fill()
 		QPixmap chanImage;
 		GxsIdDetails::loadPixmapFromData(mGroup.mImage.mData, mGroup.mImage.mSize, chanImage,GxsIdDetails::ORIGINAL);
 
-        // Channel has its own logo: fill the whole label with it (scaled/zoomed, cropped around its center)
-        ui->logoLabel->setFitImage(false);
+        // Channel has its own logo: shown whole, centered and scaled to the label (logos are square, the label is 16:9)
+        ui->logoLabel->setFitImage(true);
+        ui->logoLabel->setUpscaleImage(true);
         ui->logoLabel->setPicture(chanImage);
 	} else {
         // Default icon: show it whole and centered, without zoom, so that it stays sharp

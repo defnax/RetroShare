@@ -188,8 +188,8 @@ void PostedGroupItem::fill()
 	if (mGroup.mGroupImage.mData != NULL)
 		GxsIdDetails::loadPixmapFromData(mGroup.mGroupImage.mData, mGroup.mGroupImage.mSize, postedImage,GxsIdDetails::ORIGINAL);
 
-	/* The board dialog stores its built-in picture (png/posted.png) as the board logo when the user
-	 * did not choose one. Treat it like "no logo", so that the feed shows its default board picture. */
+	/* A board saved by an older board dialog may hold that dialog's built-in picture (png/posted.png) as
+	 * its logo. Treat it like "no logo", so that the feed shows its default board picture. */
 	if (!postedImage.isNull())
 	{
 		QImage dialogDefault = FilesDefs::getPixmapFromQtResourcePath(":/icons/png/posted.png").toImage().convertToFormat(QImage::Format_ARGB32);
@@ -199,8 +199,9 @@ void PostedGroupItem::fill()
 
 	if (!postedImage.isNull())
 	{
-		// Board has its own logo: fill the whole label with it (scaled/zoomed, cropped around its center)
-		ui->logoLabel->setFitImage(false);
+		// Board has its own logo: shown whole, centered and scaled to the label (logos are square, the label is 16:9)
+		ui->logoLabel->setFitImage(true);
+		ui->logoLabel->setUpscaleImage(true);
 		ui->logoLabel->setPicture(postedImage);
 	}
 	else
