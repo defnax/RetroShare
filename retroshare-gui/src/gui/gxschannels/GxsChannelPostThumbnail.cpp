@@ -410,9 +410,11 @@ void ZoomableLabel::updateView()
 
         QSize target = area * dpr;
 
-        // Do not enlarge small pictures when upscaling is disabled: they would only get blurry.
-        if(!mUpscaleImage && mFullImage.width() <= target.width() && mFullImage.height() <= target.height())
-            target = mFullImage.size();
+        // When upscaling is disabled, a picture smaller than the label keeps its own size, counted in logical
+        // pixels so that it looks the same at every screen scale.
+        const QSize native = (QSizeF(mFullImage.size()) * dpr).toSize();
+        if(!mUpscaleImage && native.width() <= target.width() && native.height() <= target.height())
+            target = native;
 
         QPixmap scaled = (target == mFullImage.size()) ? mFullImage
                                                        : mFullImage.scaled(target, Qt::KeepAspectRatio, Qt::SmoothTransformation);

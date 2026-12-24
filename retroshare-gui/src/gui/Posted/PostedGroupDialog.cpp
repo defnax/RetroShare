@@ -161,8 +161,6 @@ bool PostedGroupDialog::service_loadGroup(const RsGxsGenericGroupData *data, Mod
 			setLogo(pixmap);
 
 	}
-    else
-        setLogo(FilesDefs::getPixmapFromQtResourcePath(":/icons/png/posted.png"));
 
 	return true;
 }
