@@ -60,6 +60,12 @@ void RSTreeView::mouseMoveEvent(QMouseEvent *e)
 #endif
 			selectionModel()->setCurrentIndex(idx,QItemSelectionModel::ClearAndSelect);
 		}
+		else if(idx.isValid() && e->buttons() == Qt::NoButton && !indexWidget(idx))
+		{
+			// The item under the mouse is already the current one, but its editor was closed or never opened. Open it again,
+			// otherwise the item would stay inactive until the mouse goes to another item.
+			edit(idx,QAbstractItemView::CurrentChanged,nullptr);
+		}
 	}
 
 	QTreeView::mouseMoveEvent(e);

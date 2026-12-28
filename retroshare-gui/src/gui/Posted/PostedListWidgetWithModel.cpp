@@ -56,6 +56,8 @@
 #include "BoardPostDisplayWidget.h"
 #include "PostedItem.h" // for Q_DECLARE_METATYPE(RsPostedPost)
 
+#include <QAbstractItemView>
+
 #include <algorithm>
 
 #define ROLE_PUBLISH FEED_TREEWIDGET_SORTROLE
@@ -93,8 +95,14 @@ void PostedPostDelegate::paint(QPainter * painter, const QStyleOptionViewItem & 
 	if(option.state & QStyle::State_Selected) RS_DBG("Selected");
 #endif
 
-	if((option.state & QStyle::State_Selected)) // Avoids double display. The selected widget is never exactly the size of the rendered one,
-		return;                                 // so when selected, we only draw the selected one.
+	// Avoids double display. The editor widget is never exactly the size of the rendered one, so when a post has an editor we only show that one.
+	// Do not rely on State_Selected for this: a post can be selected without having an editor, in which case it would be left completely blank.
+
+	const QAbstractItemView *view = qobject_cast<const QAbstractItemView*>(option.widget);
+	const QWidget *editor = view ? view->indexWidget(index) : nullptr;
+
+	if(editor && !editor->isHidden())
+		return;
 
 	// prepare
 	painter->save();
